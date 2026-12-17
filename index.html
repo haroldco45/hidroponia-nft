@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hidro NFT al Día · Lechuga hidropónica | Vibras Positivas HM</title>
+<meta name="description" content="Registros, tablas e informes para tu sistema hidropónico NFT de lechuga: germinación, trasplante, pH y conductividad, solución nutritiva, cosechas y ventas.">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hidro NFT al Día · Lechuga hidropónica">
+<meta property="og:description" content="14 lechugas por metro en vez de 6, con 5 litros de agua en vez de 60. Lleva registros, tablas e informes de tu sistema NFT.">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/VertiCrop.jpg?width=1200">
+<meta property="og:image:alt" content="Lechugas creciendo en un sistema hidropónico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/VertiCrop.jpg?width=1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <strong>Hidro NFT <span>al Día</span></strong>
+    <small>Vibras Positivas HM</small>
+  </div>
+  <div class="top-actions">
+    <span id="clock" class="clock"></span>
+    <button id="langBtn" class="pill" aria-label="Idioma">EN</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="inicio" class="on" data-i18n="tab_inicio">Inicio</button>
+  <button data-view="aprende" data-i18n="tab_aprende">Aprende</button>
+  <button data-view="registros" data-i18n="tab_registros">Registros</button>
+  <button data-view="tablas" data-i18n="tab_tablas">Tablas</button>
+  <button data-view="informes" data-i18n="tab_informes">Informes</button>
+  <button data-view="calculadora" data-i18n="tab_calc">Calculadora</button>
+</nav>
+
+<main id="app">
+
+<!-- INICIO -->
+<section class="view on" id="v-inicio">
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-txt">
+      <p class="kicker" data-i18n="hero_kicker">Lechuga sin tierra · Sistema NFT</p>
+      <h1 data-i18n="hero_title">Del metro cuadrado de 6 lechugas al de 14</h1>
+      <p data-i18n="hero_sub">Lleva el control diario de tu sistema hidropónico: siembra, trasplante, pH, conductividad, solución nutritiva, cosechas y ventas.</p>
+      <div class="hero-cta">
+        <button class="btn" data-go="registros" data-i18n="cta_registrar">Registrar hoy</button>
+        <button class="btn ghost" data-go="informes" data-i18n="cta_informes">Ver informes</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec" data-i18n="hoy_title">Hoy en tu sistema</h2>
+  <div class="kpis" id="kpisHoy"></div>
+  <div id="alertasHoy" class="alerts"></div>
+
+  <h2 class="sec" data-i18n="compare_title">Tierra vs. NFT, en el mismo metro</h2>
+  <div class="versus">
+    <div class="vs-col soil">
+      <h3 data-i18n="vs_tierra">En tierra</h3>
+      <div class="big">6</div><p data-i18n="vs_lech_m2">lechugas por m²</p>
+      <div class="big">60 L</div><p data-i18n="vs_agua">de agua por lechuga</p>
+      <div class="big">2 <small data-i18n="meses">meses</small></div><p data-i18n="vs_ciclo">por ciclo</p>
+    </div>
+    <div class="vs-col nft">
+      <h3>NFT</h3>
+      <div class="big">14</div><p data-i18n="vs_lech_m2">lechugas por m²</p>
+      <div class="big">5 L</div><p data-i18n="vs_agua">de agua por lechuga</p>
+      <div class="big">7 <small data-i18n="semanas">semanas</small></div><p data-i18n="vs_ciclo_nft">y otra cosecha, todo el año</p>
+    </div>
+  </div>
+
+  <h2 class="sec" data-i18n="ultimos">Últimos registros</h2>
+  <div id="ultimos" class="feed"></div>
+</section>
+
+<!-- APRENDE -->
+<section class="view" id="v-aprende">
+  <h2 class="sec" data-i18n="aprende_title">Cómo se construye un sistema NFT, paso a paso</h2>
+  <p class="lead" data-i18n="aprende_lead">Cada pieza del sistema nace de resolver un problema. Toca cada paso para ver el problema, la solución y lo que debes registrar.</p>
+  <div id="pasos" class="steps"></div>
+</section>
+
+<!-- REGISTROS -->
+<section class="view" id="v-registros">
+  <h2 class="sec" data-i18n="reg_title">Nuevo registro</h2>
+  <div class="chips" id="regChips"></div>
+  <form id="regForm" class="card form"></form>
+</section>
+
+<!-- TABLAS -->
+<section class="view" id="v-tablas">
+  <h2 class="sec" data-i18n="tab_title">Tablas</h2>
+  <div class="chips" id="tabChips"></div>
+  <div class="toolbar">
+    <input id="tabSearch" type="search" data-i18n-ph="buscar" placeholder="Buscar…">
+    <input id="tabDesde" type="date" aria-label="Desde">
+    <input id="tabHasta" type="date" aria-label="Hasta">
+    <button class="pill" id="csvBtn">CSV</button>
+  </div>
+  <div class="table-wrap"><table id="tabla"></table></div>
+  <p class="muted" id="tabCount"></p>
+</section>
+
+<!-- INFORMES -->
+<section class="view" id="v-informes">
+  <h2 class="sec" data-i18n="inf_title">Informes</h2>
+  <div class="toolbar">
+    <label><span data-i18n="periodo">Periodo</span>
+      <select id="infPeriodo">
+        <option value="7" data-i18n="ult7">Últimos 7 días</option>
+        <option value="30" selected data-i18n="ult30">Últimos 30 días</option>
+        <option value="90" data-i18n="ult90">Últimos 90 días</option>
+        <option value="365" data-i18n="ult365">Último año</option>
+        <option value="0" data-i18n="todo">Todo</option>
+      </select>
+    </label>
+    <button class="pill" id="printBtn" data-i18n="imprimir">Imprimir / PDF</button>
+  </div>
+  <div class="kpis" id="kpisInf"></div>
+  <div class="card"><h3 data-i18n="g_ph">pH de la solución</h3><canvas id="cPh" height="180"></canvas></div>
+  <div class="card"><h3 data-i18n="g_ce">Conductividad (CE, mS/cm)</h3><canvas id="cCe" height="180"></canvas></div>
+  <div class="card"><h3 data-i18n="g_temp">Temperatura del agua (°C)</h3><canvas id="cTemp" height="180"></canvas></div>
+  <div class="card"><h3 data-i18n="g_cos">Lechugas cosechadas por mes</h3><canvas id="cCos" height="200"></canvas></div>
+  <div class="card"><h3 data-i18n="inf_lotes">Estado de los lotes</h3><div class="table-wrap"><table id="tLotes"></table></div></div>
+  <div class="card"><h3 data-i18n="inf_fuera">Mediciones fuera de rango</h3><div class="table-wrap"><table id="tFuera"></table></div></div>
+  <div class="card"><h3 data-i18n="inf_plagas">Incidencias por tipo</h3><div class="table-wrap"><table id="tPlagas"></table></div></div>
+  <div class="card"><h3 data-i18n="inf_dinero">Plata del sistema</h3><div class="table-wrap"><table id="tDinero"></table></div></div>
+
+  <h2 class="sec" data-i18n="datos_title">Tus datos</h2>
+  <div class="card">
+    <p class="muted" data-i18n="datos_txt">Todo se guarda en este celular. Descarga una copia de respaldo de vez en cuando.</p>
+    <div class="hero-cta">
+      <button class="btn" id="bkBtn" data-i18n="respaldo">Descargar respaldo</button>
+      <label class="btn ghost file"><span data-i18n="restaurar">Restaurar respaldo</span><input type="file" id="rsInput" accept="application/json"></label>
+      <button class="btn ghost" id="demoBtn" data-i18n="demo">Cargar datos de ejemplo</button>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="view" id="v-calculadora">
+  <h2 class="sec" data-i18n="calc_title">Calcula tu sistema</h2>
+  <form id="calcForm" class="card form grid2">
+    <label><span data-i18n="c_largo">Largo de la nave (m)</span><input type="number" step="0.1" id="cLargo" value="15"></label>
+    <label><span data-i18n="c_ancho">Ancho de la nave (m)</span><input type="number" step="0.1" id="cAncho" value="6"></label>
+    <label><span data-i18n="c_uso">Área útil con canales (%)</span><input type="number" id="cUso" value="70"></label>
+    <label><span data-i18n="c_precio">Precio de venta por lechuga ($)</span><input type="number" id="cPrecio" value="2500"></label>
+    <label><span data-i18n="c_canal">Largo de cada canal (m)</span><input type="number" step="0.1" id="cCanal" value="6"></label>
+    <label><span data-i18n="c_sep">Separación entre plantas (cm)</span><input type="number" id="cSep" value="20"></label>
+  </form>
+  <div class="kpis" id="calcOut"></div>
+  <div class="card"><h3 data-i18n="c_comp">Al año, en la misma área</h3><canvas id="cCalc" height="200"></canvas></div>
+  <p class="muted small" data-i18n="calc_nota">Base del video: en tierra caben 6 lechugas por m² y tardan 2 meses; en NFT caben 14 por m² y sale cosecha cada 7 semanas. Agua: 60 L por lechuga en tierra y unos 5 L en NFT. Es una estimación; tus registros reales mandan.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><strong>Vibras Positivas HM</strong> · Caucasia, Antioquia · <a href="https://wa.me/573117700431">WhatsApp 311 770 0431</a></p>
+  <p class="small muted" data-i18n="foot_fotos">Fotos: Wikimedia Commons (CC BY-SA / dominio público).</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
