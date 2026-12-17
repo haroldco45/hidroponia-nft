@@ -467,7 +467,8 @@
 
   /* ---------- Gráficas (canvas) ---------- */
   function canvasCtx(c) {
-    const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 300, h = +c.getAttribute('height');
+    if (!c.dataset.h) c.dataset.h = c.getAttribute('height');
+    const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 300, h = +c.dataset.h;
     c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
     const x = c.getContext('2d'); x.scale(dpr, dpr); x.clearRect(0, 0, w, h); return { x, w, h };
   }
